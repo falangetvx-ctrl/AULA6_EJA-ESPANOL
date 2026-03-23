@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clase 06 — El Tiempo y Clima (Premium • EF • AEE)</title>
+
+  <!-- =========================================================
+       ✅ INÍCIO — ESTILOS (CSS)
+       - Mesmo padrão premium das Aulas 1–5
+       - Cards, chips, feedback, jogos e certificado
+       ========================================================= -->
+  <style>
+    :root{
+      /* Tema clima */
+      --sky-blue:#03a9f4;
+      --sun-yellow:#ffeb3b;
+      --rain-gray:#90a4ae;
+      --night-purple:#3f51b5;
+      --bg-nature:#e8f5e9;
+
+      /* Padrão premium */
+      --primary:#FF5733;
+      --secondary:#3357FF;
+      --success:#28B463;
+      --highlight:#FFC300;
+
+      --bg:#f4f7f6;
+      --paper:#ffffff;
+      --txt:#333;
+      --soft:#f1f5f9;
+
+      --shadow: 0 10px 25px rgba(0,0,0,.10);
+      --radius: 20px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, var(--bg-nature), var(--bg));
+      margin:0;
+      padding:20px;
+      color:var(--txt);
+      transition: .35s ease;
+    }
+
+    /* =========================================================
+       ✅ CONTAINER
+       ========================================================= */
+    .container{
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 28px;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    h1{
+      text-align:center;
+      color: var(--sky-blue);
+      margin: 0 0 10px 0;
+    }
+
+    .subtitle{
+      text-align:center;
+      margin:0 0 18px 0;
+      color:#555;
+      font-weight:800;
+    }
+
+    /* =========================================================
+       ✅ BARRA DE PROGRESSO
+       ========================================================= */
+    .progressWrap{
+      background:#e9eef6;
+      border-radius: 999px;
+      overflow:hidden;
+      margin: 14px 0 22px 0;
+      border: 2px solid #d7e2f1;
+    }
+    .progressBar{
+      width:0%;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, var(--sky-blue), var(--secondary));
+      color:#fff;
+      font-weight:1000;
+      text-align:center;
+      transition: .25s ease;
+      white-space:nowrap;
+    }
+
+    /* =========================================================
+       ✅ INTRO (caixa lúdica)
+       ========================================================= */
+    .caixa-ludica{
+      background-color:#e1f5fe;
+      border: 4px solid var(--sky-blue);
+      padding: 18px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+    .introTitle{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .introTitle span{ font-size:44px; }
+    .introTitle h2{
+      margin:0;
+      color:#01579b;
+      font-size:1.25rem;
+    }
+
+    .miniNote{
+      font-size:.95rem;
+      background:#fff7ed;
+      border:2px solid #fed7aa;
+      padding: 10px;
+      border-radius: 14px;
+      margin-top: 10px;
+      line-height:1.35;
+    }
+
+    /* =========================================================
+       ✅ REGISTRO
+       ========================================================= */
+    .registro{
+      background:#eee;
+      padding:18px;
+      border-radius: 14px;
+      margin: 12px 0 22px 0;
+      border-left: 6px solid var(--secondary);
+    }
+    .registro h3{ margin:0 0 10px 0; }
+
+    input, select{
+      width:100%;
+      padding: 10px;
+      margin: 10px 0;
+      border:1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      background:#fff;
+    }
+
+    /* =========================================================
+       ✅ SEÇÕES
+       ========================================================= */
+    .section{
+      margin: 16px 0 24px 0;
+      padding: 18px;
+      border: 2px dashed #ddd;
+      border-radius: 16px;
+      background:#fff;
+    }
+
+    .section h2{
+      margin:0 0 10px 0;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .chip{
+      display:inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight:1000;
+      color:#fff;
+      font-size: .95rem;
+    }
+
+    .row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+
+    /* =========================================================
+       ✅ BOTÕES
+       ========================================================= */
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight:900;
+      transition: .15s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn-audio{ background: var(--secondary); color:#fff; }
+    .btn-check{ background: var(--success); color:#fff; }
+    .btn-reset{ background:#111827; color:#fff; }
+    .btn-blue{ background: var(--sky-blue); color:#fff; }
+    .btn-gold{ background: var(--highlight); color:#111; border: 2px solid #f59e0b; }
+
+    /* =========================================================
+       ✅ FEEDBACK
+       ========================================================= */
+    .feedback{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      display:none;
+      font-weight:900;
+    }
+    .ok{ background:#dcfce7; border:2px solid #22c55e; color:#14532d; }
+    .bad{ background:#fee2e2; border:2px solid #ef4444; color:#7f1d1d; }
+
+    /* =========================================================
+       ✅ PAINEL DO CLIMA (botões)
+       ========================================================= */
+    .estacao{
+      display:flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 0;
+      user-select:none;
+    }
+    .climaBtn{
+      background:#fff;
+      border: 3px solid #ddd;
+      border-radius: 20px;
+      padding: 16px;
+      width: 150px;
+      cursor:pointer;
+      text-align:center;
+      transition: .18s ease;
+    }
+    .climaBtn:hover{ transform: scale(1.05); border-color: var(--sky-blue); }
+    .climaIco{ font-size: 54px; display:block; margin-bottom: 6px; }
+
+    .visor{
+      background:#fff;
+      border: 5px double var(--sky-blue);
+      padding: 14px;
+      border-radius: 16px;
+      text-align:center;
+      font-size: 1.25rem;
+      font-weight: 1000;
+      color:#555;
+      min-height: 70px;
+    }
+
+    /* =========================================================
+       ✅ SOPA DE LETRAS
+       ========================================================= */
+    .sopaWrap{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(8, 44px);
+      gap:8px;
+      justify-content:center;
+      background:#fff;
+      padding: 12px;
+      border-radius: 16px;
+      border:2px solid #e5e7eb;
+    }
+    .cell{
+      width:44px;
+      height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: var(--highlight);
+      font-weight:1000;
+      border-radius: 10px;
+      cursor:pointer;
+      user-select:none;
+      transition:.12s ease;
+      border:2px solid rgba(0,0,0,.08);
+    }
+    .cell.on{
+      background: var(--success);
+      color:#fff;
+      transform: translateY(-1px);
+    }
+    .targets{
+      flex:1;
+      min-width: 280px;
+      background: var(--soft);
+      border: 3px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .targets h3{ margin:0 0 10px 0; }
+    .foundList{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .tag{
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight:1000;
+      background:#fff;
+      border:2px solid #dbeafe;
+    }
+    .tag.ok{
+      background:#dcfce7;
+      border-color:#22c55e;
+      color:#14532d;
+    }
+    .currentPick{
+      margin-top:10px;
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 10px;
+      font-weight:1000;
+      min-height: 44px;
+    }
+.sopaBoard{
+  display:grid;
+  grid-template-columns: 42px repeat(8, 44px);
+  grid-auto-rows: 44px;
+  gap:8px;
+  justify-content:center;
+  align-items:center;
+  background:#fff;
+  padding:12px;
+  border-radius:16px;
+  border:2px solid #e5e7eb;
+}
+
+.cornerCell{
+  width:42px;
+  height:44px;
+}
+
+.colHeader{
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:1000;
+  color:#1d4ed8;
+  background:#dbeafe;
+  border:2px solid #93c5fd;
+  border-radius:10px;
+}
+
+.rowHeader{
+  width:42px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:1000;
+  color:#b91c1c;
+  background:#fee2e2;
+  border:2px solid #fca5a5;
+  border-radius:10px;
+}
+
+.sopaBoardCells{
+  display:contents;
+}
+
+.cell{
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: var(--highlight);
+  font-weight:1000;
+  border-radius: 10px;
+  cursor:pointer;
+  user-select:none;
+  transition:.12s ease;
+  border:2px solid rgba(0,0,0,.08);
+}
+
+.cell.on{
+  background: var(--success);
+  color:#fff;
+  transform: translateY(-1px);
+}
+/* =========================================================
+   ✅ SOPA NUMERADA
+   ========================================================= */
+.sopaBoard{
+  display:grid;
+  grid-template-columns: 42px repeat(10, 44px);
+  grid-auto-rows: 44px;
+  gap:8px;
+  justify-content:center;
+  align-items:center;
+  background:#fff;
+  padding:12px;
+  border-radius:16px;
+  border:2px solid #e5e7eb;
+}
+
+.cornerCell{
+  width:42px;
+  height:44px;
+}
+
+.colHeader{
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:1000;
+  color:#1d4ed8;
+  background:#dbeafe;
+  border:2px solid #93c5fd;
+  border-radius:10px;
+  font-size:15px;
+}
+
+.rowHeader{
+  width:42px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:1000;
+  color:#b91c1c;
+  background:#fee2e2;
+  border:2px solid #fca5a5;
+  border-radius:10px;
+  font-size:15px;
+}
+
+.sopaBoardCells{
+  display:contents;
+}
+
+.cell{
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: var(--highlight);
+  font-weight:1000;
+  border-radius:10px;
+  cursor:pointer;
+  user-select:none;
+  transition:.12s ease;
+  border:2px solid rgba(0,0,0,.08);
+  font-size:18px;
+}
+
+.cell.on{
+  background: var(--secondary);
+  color:#fff;
+  transform: translateY(-1px);
+}
+
+.cell.found{
+  background: var(--success);
+  color:#fff;
+  border-color:#15803d;
+}
+    /* =========================================================
+       ✅ LIGAR (palavra -> emoji)
+       ========================================================= */
+    .matchWrap{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .matchCol{
+      flex:1;
+      min-width: 280px;
+      border:2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px;
+      background:#fff;
+    }
+    .matchItem{
+      padding: 12px;
+      border-radius: 14px;
+      border:2px solid #e5e7eb;
+      margin: 8px 0;
+      cursor:pointer;
+      font-weight:1000;
+      user-select:none;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+    .matchItem:hover{ background:#f8fafc; }
+    .matchItem.selected{
+      border-color: var(--secondary);
+      background:#e8eefc;
+    }
+    .matchItem.done{
+      border-color: var(--success);
+      background:#dcfce7;
+      color:#14532d;
+    }
+    .bigEmoji{ font-size: 30px; }
+
+    /* =========================================================
+       ✅ ESCUTAR E ESCREVER (ditado)
+       ========================================================= */
+    .dictWrap{
+      background:#eef2ff;
+      border:2px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .dictCard{
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .pill{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background:#f1f5f9;
+      border:2px solid #e5e7eb;
+      font-weight:1000;
+      margin: 4px 6px 0 0;
+    }
+
+    /* =========================================================
+       ✅ DESEMBARALHAR LETRAS
+       ========================================================= */
+    .scrambleWrap{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .scrambleCard{
+      flex:1;
+      min-width: 260px;
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .jumble{
+      font-size: 24px;
+      font-weight:1000;
+      letter-spacing: 2px;
+      padding: 10px;
+      border-radius: 14px;
+      background:#fff7ed;
+      border:2px solid #fed7aa;
+      display:inline-block;
+      margin-top: 6px;
+    }
+
+    /* =========================================================
+       ✅ COMPLETAR FRASES
+       ========================================================= */
+    .fillLine{
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .blank{
+      display:inline-block;
+      min-width: 140px;
+      border-bottom: 3px solid #111827;
+      padding: 0 6px 2px 6px;
+      font-weight:1000;
+      color:#111827;
+    }
+
+    /* =========================================================
+       ✅ BOTÃO FINAL + CERTIFICADO
+       ========================================================= */
+    .btn-finalizar{
+      background: #2e7d32;
+      color:#fff;
+      width:100%;
+      padding: 18px;
+      border:none;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 1000;
+      cursor:pointer;
+      margin-top: 8px;
+    }
+    .btn-finalizar:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    #certificado{
+      display:none;
+      text-align:center;
+      border: 10px groove var(--sun-yellow);
+      padding: 28px;
+      margin-top: 20px;
+      background:#fff;
+      border-radius: 16px;
+    }
+
+    @media print{
+      body{ background:#fff; padding:0; }
+      .container{ box-shadow:none; border-radius:0; }
+      .progressWrap, #btnFinalizar, .btn, .registro, .miniNote { display:none !important; }
+    }
+  </style>
+  <!-- =========================================================
+       ✅ FIM — ESTILOS (CSS)
+       ========================================================= -->
+</head>
+
+<body>
+  <!-- =========================================================
+       ✅ INÍCIO — HTML / ESTRUTURA DA AULA 6
+       ========================================================= -->
+  <div class="container" id="mainCard">
+
+    <!-- =========================================================
+         ✅ TÍTULO + SUBTÍTULO
+         ========================================================= -->
+    <h1>🌈 Clase 06: El Tiempo y el Clima</h1>
+    <p class="subtitle">Aula lúdica premium • Ensino Fundamental • AEE friendly ✅</p>
+
+    <!-- =========================================================
+         ✅ PROGRESSO
+         ========================================================= -->
+    <div class="progressWrap" aria-label="Progresso da aula">
+      <div id="progressBar" class="progressBar">Progresso: 0%</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ INTRO
+         ========================================================= -->
+    <div class="caixa-ludica">
+      <div class="introTitle">
+        <span>☁️</span>
+        <h2>Olhe para o céu!</h2>
+      </div>
+
+      <p style="font-size:1.06rem; line-height:1.55; margin:0;">
+        <b>O tempo muda, mas o aprendizado continua!</b> Hoje você vai aprender palavras do clima em espanhol. <br><br>
+        ⭐ <b>Dica:</b> “Sol” é igualzinho. Já chuva é <b>Lluvia</b> (lembra “LH”): “Lhu-via”. ⛈️
+      </p>
+
+      <div class="miniNote">
+        🎯 Meta: reconhecer <b>Sol</b>, <b>Lluvia</b>, <b>Luna</b>, <b>Viento</b>, e usar frases: <b>Hace frío</b> / <b>Hace calor</b>.
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ REGISTRO
+         ========================================================= -->
+    <div class="registro">
+      <h3>📝 Registro de Estudiante</h3>
+      <input type="text" id="nome" placeholder="Seu Nome Completo" />
+      <input type="text" id="escola" placeholder="Nome da Escola" />
+      <input type="text" id="turma" placeholder="Sua Turma (Ex: 6º A)" />
+      <div class="miniNote">🔐 O certificado só libera quando completar todas as atividades.</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 1 — PAINEL DO CLIMA (muda fundo + fala)
+         ========================================================= -->
+    <div class="section" id="sec1">
+      <h2>
+        1. <span class="chip" style="background:var(--sky-blue);">CLIMA</span> 🌡️
+      </h2>
+
+      <p>Clique para mudar o clima e ouvir a palavra:</p>
+
+      <div class="estacao">
+        <div class="climaBtn" onclick="setWeather('El sol', '☀️', '#fff9c4', 'sol')">
+          <span class="climaIco">☀️</span><b>Sol</b>
+        </div>
+
+        <div class="climaBtn" onclick="setWeather('La lluvia', '🌧️', '#cfd8dc', 'lluvia')">
+          <span class="climaIco">🌧️</span><b>Lluvia</b>
+        </div>
+
+        <div class="climaBtn" onclick="setWeather('La luna', '🌙', '#e8eaf6', 'luna')">
+          <span class="climaIco">🌙</span><b>Luna</b>
+        </div>
+
+        <div class="climaBtn" onclick="setWeather('El viento', '🌬️', '#e1f5fe', 'viento')">
+          <span class="climaIco">🌬️</span><b>Viento</b>
+        </div>
+      </div>
+
+      <div class="visor" id="visor">¿Cómo está el día hoy?</div>
+
+      <div class="miniNote">
+        Extra: clique para sentir: <b>Hace frío</b> (faz frio) / <b>Hace calor</b> (faz calor)
+      </div>
+
+      <div class="row">
+        <button class="btn btn-gold" onclick="speakES('¡Qué calor! Hace calor'); markWeather()">🔥 CALOR</button>
+        <button class="btn btn-blue" onclick="speakES('¡Qué frío! Hace frío'); markWeather()">❄️ FRÍO</button>
+      </div>
+
+      <div id="fb-weather-ok" class="feedback ok">✅ Você mexeu no clima e praticou frio/calor!</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 2 — LIGAR (OBRIGATÓRIA)
+         - Palavra -> emoji
+         ========================================================= -->
+    <div class="section" id="sec2">
+      <h2>
+        2. <span class="chip" style="background:#8b5cf6;">LIGAR</span> 🔗
+      </h2>
+
+      <p>1) Clique na palavra. 2) Clique no emoji correto. (Complete tudo!)</p>
+
+      <div class="matchWrap">
+        <div class="matchCol">
+          <b>📝 Palavras</b>
+          <div class="matchItem" data-type="word" data-key="sol" onclick="selectMatch(this)">SOL <span>1</span></div>
+          <div class="matchItem" data-type="word" data-key="lluvia" onclick="selectMatch(this)">LLUVIA <span>2</span></div>
+          <div class="matchItem" data-type="word" data-key="luna" onclick="selectMatch(this)">LUNA <span>3</span></div>
+          <div class="matchItem" data-type="word" data-key="viento" onclick="selectMatch(this)">VIENTO <span>4</span></div>
+        </div>
+
+        <div class="matchCol">
+          <b>🖼️ Emojis</b>
+          <div class="matchItem" data-type="pic" data-key="viento" onclick="selectMatch(this)"><span class="bigEmoji">🌬️</span> ( )</div>
+          <div class="matchItem" data-type="pic" data-key="sol" onclick="selectMatch(this)"><span class="bigEmoji">☀️</span> ( )</div>
+          <div class="matchItem" data-type="pic" data-key="luna" onclick="selectMatch(this)"><span class="bigEmoji">🌙</span>( )</div>
+          <div class="matchItem" data-type="pic" data-key="lluvia" onclick="selectMatch(this)"><span class="bigEmoji">🌧️</span> ( )</div>
+        </div>
+      </div>
+
+      <div id="fb-link-ok" class="feedback ok">✅ Você ligou tudo corretamente!</div>
+      <div id="fb-link-bad" class="feedback bad">❌ Não combinou. Tente novamente.</div>
+    </div>
+
+   <!-- =========================================================
+     ✅ ATIVIDADE 3 — SOPA DE LETRAS (OBRIGATÓRIA)
+     - Linhas e colunas numeradas
+     - Respostas contínuas
+     - Horizontal, vertical e diagonal
+     - Dicas no lugar da lista de palavras
+     ========================================================= -->
+<div class="section" id="sec3">
+  <h2>
+    3. <span class="chip" style="background:var(--highlight); color:#111;">SOPA</span> 🔎
+  </h2>
+
+  <p>
+    Clique nas letras em sequência para formar uma palavra. Depois clique em
+    <b>Conferir</b>.
+  </p>
+
+  <div class="sopaWrap">
+    <div class="sopaBoard" aria-label="Sopa de letras 10 por 10 com linhas e colunas numeradas">
+      <div class="cornerCell"></div>
+
+      <!-- COLUNAS -->
+      <div class="colHeader">1</div>
+      <div class="colHeader">2</div>
+      <div class="colHeader">3</div>
+      <div class="colHeader">4</div>
+      <div class="colHeader">5</div>
+      <div class="colHeader">6</div>
+      <div class="colHeader">7</div>
+      <div class="colHeader">8</div>
+      <div class="colHeader">9</div>
+      <div class="colHeader">10</div>
+
+      <!-- LINHAS + CÉLULAS GERADAS PELO JS -->
+      <div id="sopaBoardCells" class="sopaBoardCells"></div>
+    </div>
+
+    <div class="targets">
+      <h3>🎯 Dicas para encontrar:</h3>
+      <div class="foundList" id="foundList"></div>
+
+      <div class="currentPick" id="currentPick">Sua palavra: (vazia)</div>
+
+      <div class="miniNote" style="margin-top:10px;">
+        💡 As respostas estão escondidas na <b>horizontal</b>, <b>vertical</b> e
+        <b>diagonal</b>. Clique nas letras em ordem.
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <button class="btn btn-check" onclick="checkSopa()">✅ Conferir</button>
+        <button class="btn btn-reset" onclick="resetSopa()">♻️ Limpar seleção</button>
+      </div>
+
+      <div id="fb-sopa-ok" class="feedback ok">✅ Boa! Você achou uma palavra da sopa!</div>
+      <div id="fb-sopa-bad" class="feedback bad">⚠️ Essa seleção não forma uma resposta válida.</div>
+    </div>
+  </div>
+</div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 4 — ESCUTAR E ESCREVER (OBRIGATÓRIA)
+         - O aluno ouve e precisa digitar a palavra correta
+         ========================================================= -->
+    <div class="section" id="sec4">
+      <h2>
+        4. <span class="chip" style="background:var(--secondary);">ESCUCHAR</span> ✍️
+      </h2>
+
+      <p>Ouça o áudio e escreva a palavra correta (sem acento).</p>
+
+      <div class="dictWrap">
+        <div class="row">
+          <button class="btn btn-audio" onclick="playDictation()">🔊 Tocar áudio (ditado)</button>
+          <button class="btn btn-reset" onclick="newDictation()">🎲 Trocar palavra</button>
+        </div>
+
+        <div class="dictCard">
+          <div><b>Dica:</b> escolha uma destas palavras:</div>
+          <div style="margin-top:6px;">
+            <span class="pill">sol</span>
+            <span class="pill">lluvia</span>
+            <span class="pill">luna</span>
+            <span class="pill">viento</span>
+            <span class="pill">frio</span>
+            <span class="pill">calor</span>
+          </div>
+
+          <label style="display:block; margin-top:10px;"><b>Escreva aqui:</b></label>
+          <input id="dictInput" type="text" placeholder="Digite a palavra que você ouviu..." />
+
+          <div class="row">
+            <button class="btn btn-check" onclick="checkDictation()">✅ Conferir</button>
+          </div>
+
+          <div id="fb-dict-ok" class="feedback ok">✅ Certo! Você escreveu a palavra correta.</div>
+          <div id="fb-dict-bad" class="feedback bad">❌ Ainda não. Ouça de novo e tente.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 5 — DESEMBARALHAR LETRAS (OBRIGATÓRIA)
+         - O aluno reorganiza letras para descobrir a palavra
+         ========================================================= -->
+    <div class="section" id="sec5">
+      <h2>
+        5. <span class="chip" style="background:var(--primary);">DESENREDAR</span> 🔤
+      </h2>
+
+      <p>Desembaralhe as letras e descubra a palavra do clima:</p>
+
+      <div class="scrambleWrap">
+        <div class="scrambleCard">
+          <div><b>Letras embaralhadas:</b></div>
+          <div class="jumble" id="jumbleText">—</div>
+
+          <label style="display:block; margin-top:10px;"><b>Sua resposta:</b></label>
+          <input id="scrambleInput" type="text" placeholder="Digite a palavra..." />
+
+          <div class="row">
+            <button class="btn btn-check" onclick="checkScramble()">✅ Conferir</button>
+            <button class="btn btn-reset" onclick="newScramble()">🎲 Nova palavra</button>
+          </div>
+
+          <div id="fb-scr-ok" class="feedback ok">✅ Certo! Você descobriu a palavra.</div>
+          <div id="fb-scr-bad" class="feedback bad">❌ Quase! Tente novamente.</div>
+
+          <div class="miniNote">
+            Dica: as palavras são as mesmas do ditado: sol, lluvia, luna, viento, frio, calor.
+          </div>
+        </div>
+
+        <div class="scrambleCard">
+          <div><b>Ouça a palavra (ajuda):</b></div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-audio" onclick="speakCurrentScramble()">🔊 Tocar áudio</button>
+          </div>
+          <div class="miniNote">
+            Se estiver difícil, clique no áudio 2 vezes e olhe bem as letras.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 6 — COMPLETAR FRASES (OBRIGATÓRIA)
+         - O aluno escolhe palavras em dropdown para completar
+         ========================================================= -->
+    <div class="section" id="sec6">
+      <h2>
+        6. <span class="chip" style="background:#111827;">COMPLETAR</span> 🧩
+      </h2>
+
+      <p>Complete as frases escolhendo a palavra certa:</p>
+
+      <div class="fillLine">
+        <p style="margin:0; font-size:1.05rem; line-height:1.6;">
+          1) Hoy hace
+          <select id="f1">
+            <option value="">(escolha)</option>
+            <option value="frio">frío</option>
+            <option value="calor">calor</option>
+          </select>
+          .
+        </p>
+
+        <p style="margin:10px 0 0 0; font-size:1.05rem; line-height:1.6;">
+          2) Hay
+          <select id="f2">
+            <option value="">(escolha)</option>
+            <option value="viento">viento</option>
+            <option value="sol">sol</option>
+          </select>
+          .
+        </p>
+
+        <p style="margin:10px 0 0 0; font-size:1.05rem; line-height:1.6;">
+          3) En la noche veo la
+          <select id="f3">
+            <option value="">(escolha)</option>
+            <option value="luna">luna</option>
+            <option value="lluvia">lluvia</option>
+          </select>
+          .
+        </p>
+
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-check" onclick="checkFill()">✅ Conferir</button>
+          <button class="btn btn-audio" onclick="speakFillExamples()">🔊 Ouvir frases (exemplo)</button>
+        </div>
+
+        <div id="fb-fill-ok" class="feedback ok">✅ Perfeito! Você completou as frases.</div>
+        <div id="fb-fill-bad" class="feedback bad">⚠️ Falta completar tudo ou tem algo errado.</div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ BOTÃO FINAL (libera só com 100%)
+         ========================================================= -->
+    <button id="btnFinalizar" class="btn-finalizar" onclick="gerarCertificado()" disabled>
+      🔒 Complete as atividades para liberar o certificado
+    </button>
+
+    <!-- =========================================================
+         ✅ CERTIFICADO
+         ========================================================= -->
+    <div id="certificado">
+      <h1 style="color:var(--sky-blue); margin-top:0;">🌍 GUARDIÁN DA NATUREZA</h1>
+      <p>Certificamos que</p>
+      <h2 id="cert-nome" style="text-decoration: underline;"></h2>
+      <p>concluiu com sucesso a <b>Clase 06</b> — El Tiempo y el Clima na escola</p>
+      <h3 id="cert-escola"></h3>
+      <p>Turma: <span id="cert-turma"></span></p>
+      <hr>
+      <p><strong>✅ Agora você reconhece o clima e completa frases em espanhol!</strong></p>
+      <p>📅 <span id="data"></span></p>
+
+      <div style="font-size:56px;">☀️🌙⛈️🌈✨</div>
+
+      <div class="row" style="justify-content:center; margin-top:14px;">
+        <button class="btn btn-blue" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+      </div>
+    </div>
+
+  </div>
+  <!-- =========================================================
+       ✅ FIM — HTML / ESTRUTURA DA AULA 6
+       ========================================================= -->
+
+  <!-- =========================================================
+       ✅ INÍCIO — JAVASCRIPT (LÓGICA)
+       - Narração
+       - Progresso
+       - Clima
+       - Ligar
+       - Sopa
+       - Ditado (escutar e escrever)
+       - Desembaralhar
+       - Completar frases
+       - Certificado
+       ========================================================= -->
+  <script>
+    /* =========================================================
+       ✅ 0) ESTADO / PROGRESSO
+       ========================================================= */
+    const done = {
+      weather:false,
+      ligar:false,
+      sopa:false,
+      dict:false,
+      scramble:false,
+      fill:false
+    };
+    const TOTAL = Object.keys(done).length;
+
+    function complete(key){
+      if(!done[key]){
+        done[key] = true;
+        updateProgress();
+      }
+    }
+
+    function updateProgress(){
+      const doneCount = Object.values(done).filter(Boolean).length;
+      const pct = Math.round((doneCount / TOTAL) * 100);
+
+      const bar = document.getElementById("progressBar");
+      bar.style.width = pct + "%";
+      bar.textContent = "Progresso: " + pct + "%";
+
+      const btn = document.getElementById("btnFinalizar");
+      if(pct === 100){
+        btn.disabled = false;
+        btn.textContent = "🎓 FINALIZAR (LIBERAR CERTIFICADO)";
+      }
+    }
+
+    /* =========================================================
+       ✅ 1) NARRAÇÃO EM ESPANHOL
+       ========================================================= */
+    function speakES(texto){
+      const msg = new SpeechSynthesisUtterance();
+      msg.text = texto;
+      msg.lang = "es-ES";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(msg);
+    }
+
+    /* =========================================================
+       ✅ 2) CLIMA (muda fundo)
+       - completa quando usar 3+ ações
+       ========================================================= */
+    const weatherSet = new Set();
+
+    function setWeather(nome, emoji, cor, key){
+      speakES(nome);
+      document.body.style.background = cor;
+
+      const visor = document.getElementById("visor");
+      visor.innerHTML = `Hoy está: <br><span style="font-size:3rem">${emoji}</span><br>${nome}`;
+
+      weatherSet.add(key);
+      if(weatherSet.size >= 3){
+        document.getElementById("fb-weather-ok").style.display = "block";
+        complete("weather");
+      }
+    }
+
+    function markWeather(){
+      weatherSet.add("temp");
+      if(weatherSet.size >= 3){
+        document.getElementById("fb-weather-ok").style.display = "block";
+        complete("weather");
+      }
+    }
+
+    /* =========================================================
+       ✅ 3) LIGAR (match)
+       - Palavra -> emoji
+       - Completa quando acertar 4/4
+       ========================================================= */
+    let selectedWord = null;
+    let selectedPic = null;
+    let linkHits = 0;
+
+    function clearSelections(){
+      document.querySelectorAll(".matchItem").forEach(i=> i.classList.remove("selected"));
+      selectedWord = null;
+      selectedPic = null;
+    }
+
+    function selectMatch(el){
+      const type = el.dataset.type;
+      if(el.classList.contains("done")) return;
+
+      document.querySelectorAll(`.matchItem[data-type="${type}"]`).forEach(x=> x.classList.remove("selected"));
+      el.classList.add("selected");
+
+      if(type === "word") selectedWord = el;
+      if(type === "pic")  selectedPic = el;
+
+      if(selectedWord && selectedPic){
+        const keyW = selectedWord.dataset.key;
+        const keyP = selectedPic.dataset.key;
+
+        document.getElementById("fb-link-ok").style.display = "none";
+        document.getElementById("fb-link-bad").style.display = "none";
+
+        if(keyW === keyP){
+          selectedWord.classList.add("done");
+          selectedPic.classList.add("done");
+          linkHits += 1;
+
+          speakES(keyW);
+
+          if(linkHits >= 4){
+            document.getElementById("fb-link-ok").style.display = "block";
+            complete("ligar");
+          }
+        }else{
+          document.getElementById("fb-link-bad").style.display = "block";
+        }
+
+        clearSelections();
+      }
+    }
+
+   /* =========================================================
+   ✅ 4) SOPA DE LETRAS
+   - 10x10
+   - Linhas e colunas numeradas
+   - Respostas contínuas
+   - Horizontal, vertical e diagonal
+   - Dicas no lugar da lista de palavras
+   ========================================================= */
+
+const sopaData = [
+  { word:"SOL",     clue:"Brilha no céu durante o dia ☀️" },
+  { word:"LUNA",    clue:"Aparece no céu durante a noite 🌙" },
+  { word:"LLUVIA",  clue:"Cai do céu quando o tempo está chuvoso 🌧️" },
+  { word:"VIENTO",  clue:"Você sente no rosto quando venta 🌬️" },
+  { word:"FRIO",    clue:"Sensação de baixa temperatura ❄️" },
+  { word:"CALOR",   clue:"Sensação de temperatura alta 🔥" }
+];
+
+const sopaTargets = sopaData.map(item => item.word);
+const sopaFound = new Set();
+
+/*
+  DISTRIBUIÇÃO REAL DAS PALAVRAS:
+  - SOL     = horizontal
+  - LUNA    = vertical
+  - LLUVIA  = horizontal
+  - VIENTO  = diagonal
+  - FRIO    = vertical
+  - CALOR   = vertical
+
+  COORDENADAS (1-base):
+  SOL     -> L1 C1 até L1 C3
+  LUNA    -> L2 C10 até L5 C10
+  LLUVIA  -> L3 C1 até L3 C7
+  VIENTO  -> L5 C2, L6 C3, L7 C4, L8 C5, L9 C6, L10 C7
+  FRIO    -> L2 C8 até L5 C8
+  CALOR   -> L5 C9 até L9 C9
+*/
+const sopaMatrix = [
+  ["S","O","L","Q","R","T","Y","U","P","A"],
+  ["B","C","D","E","F","G","H","F","J","L"],
+  ["L","L","U","V","I","A","X","R","K","U"],
+  ["M","N","O","P","Q","R","S","I","L","N"],
+  ["T","V","W","X","Y","Z","A","O","C","A"],
+  ["B","C","I","D","E","F","G","H","A","R"],
+  ["J","K","L","E","M","N","O","P","L","S"],
+  ["Q","R","S","T","N","U","V","W","O","X"],
+  ["Y","Z","A","B","C","T","D","E","R","F"],
+  ["G","H","I","J","K","L","O","M","N","O"]
+];
+
+let currentWord = "";
+let currentCells = [];
+
+/* Renderiza as dicas */
+function renderTargets(){
+  const list = document.getElementById("foundList");
+  list.innerHTML = "";
+
+  sopaData.forEach(item=>{
+    const div = document.createElement("div");
+    div.className = "tag" + (sopaFound.has(item.word) ? " ok" : "");
+    div.textContent = (sopaFound.has(item.word) ? "✅ " : "💡 ") + item.clue;
+    list.appendChild(div);
+  });
+}
+
+/* Monta a sopa com linhas numeradas */
+function renderSopa(){
+  const board = document.getElementById("sopaBoardCells");
+  board.innerHTML = "";
+
+  for(let r = 0; r < sopaMatrix.length; r++){
+    const rowHeader = document.createElement("div");
+    rowHeader.className = "rowHeader";
+    rowHeader.textContent = r + 1;
+    board.appendChild(rowHeader);
+
+    for(let c = 0; c < sopaMatrix[r].length; c++){
+      const div = document.createElement("div");
+      div.className = "cell";
+      div.textContent = sopaMatrix[r][c];
+      div.dataset.r = r;
+      div.dataset.c = c;
+      div.dataset.ch = sopaMatrix[r][c];
+
+      div.addEventListener("click", ()=>{
+        toggleCell(div, r, c, sopaMatrix[r][c]);
+      });
+
+      board.appendChild(div);
+    }
+  }
+
+  renderTargets();
+  updateCurrentPick();
+}
+
+/* Seleciona/desseleciona */
+function toggleCell(div, r, c, ch){
+  if(div.classList.contains("found")) return;
+
+  if(div.classList.contains("on")){
+    div.classList.remove("on");
+    currentCells = currentCells.filter(x => !(x.r === r && x.c === c));
+    rebuildWordFromSelection();
+  }else{
+    div.classList.add("on");
+    currentCells.push({ r, c, ch });
+    rebuildWordFromSelection();
+  }
+}
+
+/* Reconstroi a palavra na ordem em que o aluno clicou */
+function rebuildWordFromSelection(){
+  currentWord = currentCells.map(x => x.ch).join("");
+  updateCurrentPick();
+}
+
+/* Atualiza caixa de palavra atual */
+function updateCurrentPick(){
+  const box = document.getElementById("currentPick");
+  box.textContent = currentWord ? ("Sua palavra: " + currentWord) : "Sua palavra: (vazia)";
+}
+
+/* Limpa seleção */
+function resetSopa(){
+  document.getElementById("fb-sopa-ok").style.display = "none";
+  document.getElementById("fb-sopa-bad").style.display = "none";
+
+  currentWord = "";
+  currentCells = [];
+
+  document.querySelectorAll("#sopaBoardCells .cell").forEach(cell=>{
+    if(!cell.classList.contains("found")){
+      cell.classList.remove("on");
+    }
+  });
+
+  updateCurrentPick();
+}
+
+/* Verifica se as células formam linha contínua horizontal, vertical ou diagonal */
+function isStraightContinuousSelection(cells){
+  if(cells.length < 2) return true;
+
+  const steps = [];
+
+  for(let i = 1; i < cells.length; i++){
+    const dr = cells[i].r - cells[i-1].r;
+    const dc = cells[i].c - cells[i-1].c;
+    steps.push({ dr, dc });
+  }
+
+  const first = steps[0];
+
+  /* deve andar sempre 1 casa por vez */
+  const validStep =
+    Math.abs(first.dr) <= 1 &&
+    Math.abs(first.dc) <= 1 &&
+    !(first.dr === 0 && first.dc === 0);
+
+  if(!validStep) return false;
+
+  /* mesma direção em todos os passos */
+  for(const step of steps){
+    if(step.dr !== first.dr || step.dc !== first.dc){
+      return false;
+    }
+    if(Math.abs(step.dr) > 1 || Math.abs(step.dc) > 1){
+      return false;
+    }
+    if(step.dr === 0 && step.dc === 0){
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/* Marca células encontradas */
+function markFoundCells(cells){
+  cells.forEach(pos=>{
+    const selector = `.cell[data-r="${pos.r}"][data-c="${pos.c}"]`;
+    const el = document.querySelector(selector);
+    if(el){
+      el.classList.remove("on");
+      el.classList.add("found");
+    }
+  });
+}
+
+/* Confere palavra */
+function checkSopa(){
+  const ok = document.getElementById("fb-sopa-ok");
+  const bad = document.getElementById("fb-sopa-bad");
+  ok.style.display = "none";
+  bad.style.display = "none";
+
+  const typed = (currentWord || "").toUpperCase().trim();
+  const reversed = typed.split("").reverse().join("");
+
+  if(currentCells.length === 0){
+    bad.style.display = "block";
+    return;
+  }
+
+  if(!isStraightContinuousSelection(currentCells)){
+    bad.style.display = "block";
+    return;
+  }
+
+  let foundWord = null;
+
+  if(sopaTargets.includes(typed) && !sopaFound.has(typed)){
+    foundWord = typed;
+  }else if(sopaTargets.includes(reversed) && !sopaFound.has(reversed)){
+    foundWord = reversed;
+  }
+
+  if(foundWord){
+    sopaFound.add(foundWord);
+    markFoundCells(currentCells);
+    ok.style.display = "block";
+    speakES(foundWord.toLowerCase());
+    renderTargets();
+
+    currentWord = "";
+    currentCells = [];
+    updateCurrentPick();
+
+    /* COMPLETE TODAS AS 6 PARA LIBERAR */
+    if(sopaFound.size === sopaTargets.length){
+      complete("sopa");
+    }
+  }else{
+    bad.style.display = "block";
+  }
+}
+
+/* inicia */
+renderSopa();
+
+    /* =========================================================
+       ✅ 5) DITADO (escutar e escrever)
+       - Palavra sorteada e falada
+       - Completa quando acertar 2 vezes
+       ========================================================= */
+    const dictWords = ["sol","lluvia","luna","viento","frio","calor"];
+    let dictAnswer = "sol";
+    let dictHits = 0;
+
+    function pick(arr){
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function newDictation(){
+      dictAnswer = pick(dictWords);
+      document.getElementById("dictInput").value = "";
+      document.getElementById("fb-dict-ok").style.display = "none";
+      document.getElementById("fb-dict-bad").style.display = "none";
+      speakES(dictAnswer);
+    }
+
+    function playDictation(){
+      speakES(dictAnswer);
+    }
+
+    function norm(s){
+      return (s || "").toLowerCase().trim()
+        .replaceAll("á","a").replaceAll("é","e").replaceAll("í","i")
+        .replaceAll("ó","o").replaceAll("ú","u").replaceAll("ñ","n");
+    }
+
+    function checkDictation(){
+      const v = norm(document.getElementById("dictInput").value);
+      const ok = document.getElementById("fb-dict-ok");
+      const bad = document.getElementById("fb-dict-bad");
+      ok.style.display = "none";
+      bad.style.display = "none";
+
+      if(v === norm(dictAnswer)){
+        ok.style.display = "block";
+        dictHits += 1;
+        speakES("Muy bien");
+        if(dictHits >= 2) complete("dict");
+        newDictation();
+      }else{
+        bad.style.display = "block";
+        speakES(dictAnswer);
+      }
+    }
+
+    /* inicia com uma palavra */
+    newDictation();
+
+    /* =========================================================
+       ✅ 6) DESEMBARALHAR
+       - Palavra sorteada, letras embaralhadas
+       - Completa ao acertar 2 vezes
+       ========================================================= */
+    let scrambleAnswer = "sol";
+    let scrambleHits = 0;
+
+    function shuffleStr(str){
+      const a = str.split("");
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a.join("");
+    }
+
+    function newScramble(){
+      scrambleAnswer = pick(dictWords);
+      const j = shuffleStr(scrambleAnswer.toUpperCase());
+      document.getElementById("jumbleText").textContent = j;
+      document.getElementById("scrambleInput").value = "";
+
+      document.getElementById("fb-scr-ok").style.display = "none";
+      document.getElementById("fb-scr-bad").style.display = "none";
+    }
+
+    function speakCurrentScramble(){
+      speakES(scrambleAnswer);
+    }
+
+    function checkScramble(){
+      const v = norm(document.getElementById("scrambleInput").value);
+      const ok = document.getElementById("fb-scr-ok");
+      const bad = document.getElementById("fb-scr-bad");
+      ok.style.display = "none";
+      bad.style.display = "none";
+
+      if(v === norm(scrambleAnswer)){
+        ok.style.display = "block";
+        scrambleHits += 1;
+        speakES("Excelente");
+        if(scrambleHits >= 2) complete("scramble");
+        newScramble();
+      }else{
+        bad.style.display = "block";
+      }
+    }
+
+    newScramble();
+
+    /* =========================================================
+       ✅ 7) COMPLETAR FRASES
+       - Respostas corretas:
+         1) frio ou calor (aceita ambos)
+         2) viento OU sol (aceita ambos)
+         3) luna (correta) — lluvia (errada)
+       - Completa ao acertar tudo
+       ========================================================= */
+    function speakFillExamples(){
+      speakES("Hoy hace frío.");
+      setTimeout(()=> speakES("Hoy hace calor."), 900);
+      setTimeout(()=> speakES("Hay viento."), 1800);
+      setTimeout(()=> speakES("En la noche veo la luna."), 2700);
+    }
+
+    function checkFill(){
+      const a = document.getElementById("f1").value;
+      const b = document.getElementById("f2").value;
+      const c = document.getElementById("f3").value;
+
+      const ok = document.getElementById("fb-fill-ok");
+      const bad = document.getElementById("fb-fill-bad");
+      ok.style.display = "none";
+      bad.style.display = "none";
+
+      /* Regras simples e acessíveis */
+      const ok1 = (a === "frio" || a === "calor");
+      const ok2 = (b === "viento" || b === "sol");
+      const ok3 = (c === "luna"); /* aqui intencional para fixar “luna” */
+
+      if(ok1 && ok2 && ok3){
+        ok.style.display = "block";
+        complete("fill");
+        speakES("Muy bien");
+      }else{
+        bad.style.display = "block";
+      }
+    }
+
+    /* =========================================================
+       ✅ 8) CERTIFICADO
+       ========================================================= */
+    function gerarCertificado(){
+      const nome = document.getElementById("nome").value.trim();
+      const escola = document.getElementById("escola").value.trim();
+      const turma = document.getElementById("turma").value.trim();
+
+      if(!nome || !escola){
+        alert("Por favor, preencha seu nome e escola!");
+        return;
+      }
+
+      document.getElementById("cert-nome").innerText = nome;
+      document.getElementById("cert-escola").innerText = escola;
+      document.getElementById("cert-turma").innerText = turma || "-";
+      document.getElementById("data").innerText = new Date().toLocaleDateString("pt-BR");
+
+      document.getElementById("certificado").style.display = "block";
+      window.scrollTo({ top: document.body.scrollHeight, behavior:"smooth" });
+
+      speakES("¡Felicidades! Eres un sol.");
+    }
+
+    /* =========================================================
+       ✅ 9) INICIAR PROGRESSO
+       ========================================================= */
+    updateProgress();
+  </script>
+  <!-- =========================================================
+       ✅ FIM — JAVASCRIPT (LÓGICA)
+       ========================================================= -->
+</body>
+</html>
